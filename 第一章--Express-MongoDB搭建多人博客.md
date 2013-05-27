@@ -14,11 +14,11 @@
 
 今后的学习把 D:\blog 文件夹作为我们的工程目录。windows 下打开 cmd 切换到 D 盘，输入 `express -e ejs blog` （注意 express 3.* 中安装 ejs 不再是 -t 而是 -e，可以输入 `express -h` 查看），然后输入 `cd blog&npm install` 安装所需模块，如下图所示：
 
-![](/images/1.1.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.1.jpg)
 
 安装完成后输入 `node app`，此时命令行中会显示 Express server listening on port 3000，在浏览器里输入 `localhost:3000`，如下所示：
 
-![](/images/1.2.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.2.jpg)
 
 我们用 express 初始化了一个工程，并指定使用 ejs 模板引擎，下一节我们讲解工程的内部结构。
 
@@ -26,7 +26,7 @@
 
 我们回头看看生成的工程目录里面有什么，打开 D:\blog，里面如图所示：
 
-![](/images/1.3.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.3.jpg)
 
 **app.js**：启动文件。  
 **package.json**:存储着工程的信息及所需的依赖模块，当在 dependencies 中添加依赖时，运行npm install，会检查当前目录下的 package.json，并自动安装所有指定的依赖模块。  
@@ -221,11 +221,11 @@ req.param(name) 可以处理 get 和 post 请求，但查找优先级由高到�
 
 当我们访问 localhost:3000 时，会显示： 
  
-![](/images/1.2.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.2.jpg)
 
 当我们访问 localhost:3000/nswbmw 这种不存在的页面时就会显示： 
  
-![](/images/1.4.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.4.jpg)
 
 这是因为不存在 /nswbmw 的路由规则，而且它也不是一个 public 目录下的文件，所以 Express 返回了 404 Not Found 的错误。	  
 下面我们来添加这条路由规则，使得当访问 localhost:3000/nswbmw 时，页面显示 hello,world!  
@@ -238,7 +238,7 @@ req.param(name) 可以处理 get 和 post 请求，但查找优先级由高到�
 
 访问 localhost:3000/nswbmw 页面显示如下：
 
-![](/images/1.5.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.5.jpg)
 
 很简单吧？这一节我们学习了基本的路由规则及如何添加一条路由规则，下一节我们将学习模板引擎的知识。
 
@@ -380,25 +380,25 @@ Express 3.* 中我们不再使用 layout.ejs 进行页面布局，转而使用 i
 
 主页：  
 
-![](/images/1.6.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.6.jpg)
 
 登录页：
 
-![](/images/1.7.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.7.jpg)
 
 注册页：
 
-![](/images/1.8.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.8.jpg)
 
 **用户登录后**：
 
 主页:
 
-![](/images/1.9.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.9.jpg)
 
 发表页：
 
-![](/images/1.10.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.10.jpg)
 
 **注意**：没有登出页，当点击 LOGOUT 后，退出登陆并返回到主页。
 
@@ -614,7 +614,7 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
 
 此时运行 app.js ，主页显示如下：
 
-![](/images/1.6.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.6.jpg)
 
 接下来在 views 下新建 login.ejs，内容如下：
 
@@ -628,7 +628,7 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
 
 登录页面显示如下：
 
-![](/images/1.7.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.7.jpg)
 
 在 views 下新建reg.ejs，内容如下：
 
@@ -644,7 +644,7 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
 
 注册页面显示如下：
 
-![](/images/1.8.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.8.jpg)
 
 至此，未登录时的主页、注册页、登录页都已经完成。
 
@@ -821,11 +821,11 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
 
 现在先后运行你的 “启动mongodb.bat” 和 “启动app.bat” ，打开浏览器输入 localhost:3000/reg 注册试试吧！注册成功后显示如下：
 
-![](/images/1.11.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.11.jpg)
 
 我们查看数据库中是否存入了用户的信息，运行 d:\mongodb\bin\mongo ，输入：
 
-![](/images/1.12.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.12.jpg)
 
 用户信息已经成功存入数据库。但这还不是我们想要的效果，我们想要的效果是当注册成功返回主页时，左侧导航显示 HOME 、POST 、LOGOUT ，右侧显示 “注册成功！”字样。下面我们来实现它。
 
@@ -864,7 +864,7 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
 
 现在注册成功后显示如下：
 
-![](/images/1.13.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.13.jpg)
 
 我们通过对 session 的使用实现了对用户状态的检测，再根据不同的用户状态显示不同的导航信息。  
 简单解释一下流程：用户在注册成功后，把用户信息存入 session ，同时页面跳转到主页显示 “注册成功！” 。然后把 session 中的用户信息赋给全局变量 res.locals.user ，在渲染 ejs 文件时通过检测 locals.user 判断用户是否在线，根据用户状态的不同显示不同的导航信息。
@@ -907,11 +907,11 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
 通过把 req.session.user 赋值 null 丢掉 session 中用户的信息，实现用户的退出。  
 登录后页面显示如下：
 
-![](/images/1.14.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.14.jpg)
 
 登出后页面显示如下：
 
-![](/images/1.15.jpg)
+![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.15.jpg)
 
 至此，我们实现了用户注册与登陆的功能，并且根据用户登录状态显示不同的导航。
 
