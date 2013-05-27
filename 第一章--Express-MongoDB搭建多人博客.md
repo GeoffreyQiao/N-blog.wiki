@@ -1126,7 +1126,7 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
             safe: true
           }, function (err,post) {
             mongodb.close();
-            callback(err,post);//成功！返回插入的文档
+            callback(null);
           });
         });
       });
@@ -1187,7 +1187,7 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
 打开 index.ejs ，修改如下：
 
     <%- include header %>
-    <% locals.posts.forEach(function(post, index){ %>
+    <% posts.forEach(function(post, index){ %>
       <p><h2><a href="#"><%= post.title %></a></h2></p>
       <p class="info">
         作者：<a href="#"><%= post.name %></a> |
