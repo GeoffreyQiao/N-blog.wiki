@@ -674,7 +674,7 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
       }
     }
 
-然后 npm install 安装 flash 模块，修改 index.js 在 `, settings = require('./settings')` 后添加：
+然后 npm install 安装 flash 模块，修改 app.js 在 `, settings = require('./settings')` 后添加：
 
     , flash = require('connect-flash');
 
