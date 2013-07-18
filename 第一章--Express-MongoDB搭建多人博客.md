@@ -506,7 +506,7 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
         Db = require('mongodb').Db,
         Connection = require('mongodb').Connection,
         Server = require('mongodb').Server;
-    module.exports = new Db(settings.db, new Server(settings.host, Connection.DEFAULT_PORT, {}));
+    module.exports = new Db(settings.db, new Server(settings.host, Connection.DEFAULT_PORT, {}), {safe: true});
 
 我们先不用弄清楚代码为什么这么写，我们现在只需知道以上代码通过 module.exports 输出了创建的数据库连接，在后面的小节中我们会用到这个模块。
 
