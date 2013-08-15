@@ -844,7 +844,7 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
 
     <nav>
     <span><a title="主页" href="/">home</a></span>
-    <% if(locals.user){ %>
+    <% if(user){ %>
       <span><a title="发表" href="/post">post</a></span>
       <span><a title="登出" href="/logout">logout</a></span>
     <% } else { %>
@@ -855,11 +855,11 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
 
 在 `<article>` 后添加如下代码：
 
-    <% if (locals.success) { %>
-      <div ><%= locals.success %></div>
+    <% if (success) { %>
+      <div ><%= success %></div>
     <% } %>
-    <% if (locals.error) { %>
-      <div><%= locals.error %> </div>
+    <% if (error) { %>
+      <div><%= error %> </div>
     <% } %>
 
 现在注册成功后显示如下：
@@ -867,7 +867,7 @@ login 和 reg 页只能是未登录的用户访问，而 post 和 logout 页只�
 ![](https://raw.github.com/nswbmw/N-blog/master/public/images/1.13.jpg)
 
 我们通过对 session 的使用实现了对用户状态的检测，再根据不同的用户状态显示不同的导航信息。  
-简单解释一下流程：用户在注册成功后，把用户信息存入 session ，同时页面跳转到主页显示 “注册成功！” 。然后把 session 中的用户信息赋给全局变量 res.locals.user ，在渲染 ejs 文件时通过检测 locals.user 判断用户是否在线，根据用户状态的不同显示不同的导航信息。
+简单解释一下流程：用户在注册成功后，把用户信息存入 session ，同时页面跳转到主页显示 “注册成功！” 。然后把 session 中的用户信息赋给全局变量 res.user ，在渲染 ejs 文件时通过检测 user 判断用户是否在线，根据用户状态的不同显示不同的导航信息。
 
 ### 登录与登出响应 ###
 
