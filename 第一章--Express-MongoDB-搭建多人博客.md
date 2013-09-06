@@ -18,11 +18,11 @@ express 是 Node.js 上最流行的 Web 开发框架。更多关于 express 的�
 
 windows 下打开 cmd 切换到 D 盘，输入 `express -e ejs blog` （注意 express 3.* 中安装 ejs 不再是 -t 而是 -e，可以输入 `express -h` 查看），然后输入 `cd blog&npm install` 安装所需模块，如下图所示：
 
-![](images/1.1.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.1.jpg?raw=true)
 
 安装完成后输入 `node app`，此时命令行中会显示 Express server listening on port 3000，在浏览器里输入 `localhost:3000`，如下所示：
 
-![](images/1.2.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.2.jpg?raw=true)
 
 我们用 express 初始化了一个工程，并指定使用 ejs 模板引擎，下一节我们讲解工程的内部结构。
 
@@ -30,7 +30,7 @@ windows 下打开 cmd 切换到 D 盘，输入 `express -e ejs blog` （注意 e
 
 我们回头看看生成的工程目录里面有什么，打开 D:\blog，里面如图所示：
 
-![](images/1.3.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.3.jpg?raw=true)
 
 **app.js**：启动文件  
 **package.json**:存储着工程的信息及所需的依赖模块，当在 dependencies 中添加依赖时，运行 `npm install`，npm 会检查当前目录下的 package.json，并自动安装所有指定的依赖模块  
@@ -224,11 +224,11 @@ get 和 post 的第一个参数都为请求的路径，第二个参数为处理�
 
 当我们访问 localhost:3000 时，会显示： 
  
-![](images/1.2.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.2.jpg?raw=true)
 
 当我们访问 localhost:3000/nswbmw 这种不存在的页面时就会显示： 
  
-![](images/1.4.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.4.jpg?raw=true)
 
 这是因为不存在 `/nswbmw` 的路由规则，而且它也不是一个 public 目录下的文件，所以 express 返回了 404 Not Found 的错误。    
 下面我们来添加这条路由规则，使得当访问 localhost:3000/nswbmw 时，页面显示 hello,world!  
@@ -241,7 +241,7 @@ get 和 post 的第一个参数都为请求的路径，第二个参数为处理�
 
 访问 localhost:3000/nswbmw 页面显示如下：
 
-![](images/1.5.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.5.jpg?raw=true)
 
 很简单吧？这一节我们学习了基本的路由规则及如何添加一条路由规则，下一节我们将学习模板引擎的知识。
 
@@ -384,25 +384,25 @@ Express 3.* 中我们不再使用 layout.ejs 进行页面布局，转而使用 i
 
 主页：  
 
-![](images/1.6.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.6.jpg?raw=true)
 
 登录页：
 
-![](images/1.7.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.7.jpg?raw=true)
 
 注册页：
 
-![](images/1.8.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.8.jpg?raw=true)
 
 **用户登录后**：
 
 主页:
 
-![](images/1.9.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.9.jpg?raw=true)
 
 发表页：
 
-![](images/1.10.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.10.jpg?raw=true)
 
 **注意**：没有登出页，当点击 LOGOUT 后，退出登陆并返回到主页。
 
@@ -616,7 +616,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 主页显示如下：
 
-![](images/1.6.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.6.jpg?raw=true)
 
 接下来在 views 下新建 login.ejs，内容如下：
 
@@ -630,7 +630,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 登录页面显示如下：
 
-![](images/1.7.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.7.jpg?raw=true)
 
 在 views 下新建 reg.ejs，内容如下：
 
@@ -646,7 +646,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 注册页面显示如下：
 
-![](images/1.8.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.8.jpg?raw=true)
 
 至此，未登录时的主页、注册页、登录页都已经完成。
 
@@ -822,11 +822,11 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 现在，启动数据库和 app.js ，在浏览器输入 localhost:3000 注册试试吧！注册成功后显示如下：
 
-![](images/1.11.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.11.jpg?raw=true)
 
 这样我们并不知道是否注册成功，我们查看数据库中是否存入了用户的信息，切换到 d:\mongodb\bin\mongo （注意要保持数据库连接），输入：
 
-![](images/1.12.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.12.jpg?raw=true)
 
 可以看到，用户信息已经成功存入数据库。但这还不是我们想要的效果，我们想要的效果是当注册成功返回主页时，左侧导航显示 HOME 、POST 、LOGOUT ，右侧显示 **注册成功！** 字样。下面我们来实现它，添加 flash 功能。
 
@@ -876,7 +876,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 现在运行我们的博客，注册成功后显示如下：
 
-![](images/1.13.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.13.jpg?raw=true)
 
 我们通过对 session 的使用实现了对用户状态的检测，再根据不同的用户状态显示不同的导航信息。  
 简单解释一下流程：用户在注册成功后，把用户信息存入 session ，同时页面跳转到主页显示 **注册成功！** 。然后把 session 中的用户信息赋给变量 user ，在渲染 ejs 文件时通过检测 user 判断用户是否在线，根据用户状态的不同显示不同的导航信息。
@@ -922,11 +922,11 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
   
 登录后页面显示如下：
 
-![](images/1.14.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.14.jpg?raw=true)
 
 登出后页面显示如下：
 
-![](images/1.15.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.15.jpg?raw=true)
 
 至此，我们实现了用户注册与登陆的功能，并且根据用户登录状态显示不同的导航。
 
@@ -1252,10 +1252,10 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 运行 `mongodb.bat` 和 `启动app.bat` ，发表一篇博文如下：
 
-![](images/1.16.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.16.jpg?raw=true)
 
 此时，查看一下数据库，如图所示：
 
-![](images/1.17.jpg)
+![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.17.jpg?raw=true)
 
 **Tips**：Robomongo 是一款开源的跨平台的 MongoDB 管理工具，支持 shell 查询，使用起来非常简单，使用它我们就不用在命令行中敲命令查询数据库了。
