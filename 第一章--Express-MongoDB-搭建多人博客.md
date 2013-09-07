@@ -474,6 +474,8 @@ Express 3.* 中我们不再使用 layout.ejs 进行页面布局，转而使用 i
 
 安装 mongodb 很简单，去官网（[http://www.mongodb.org/downloads](http://www.mongodb.org/downloads)）下载最新版的 mongodb （目前为 v2.4.6），解压到 D 盘并把文件夹重命名为 mongodb，并在 mongodb 文件夹里新建 blog 文件夹作为我们博客内容的存储目录。打开 cmd，切换到  d:\mongodb\bin 目录下，然后输入 `mongod -dbpath d:\mongodb\blog` 设置 blog 文件夹作为我们工程的存储目录并启动。为了方便以后使用数据库，我们在桌面上新建 `启动mongodb.bat` ，并写入 `d:\mongodb\bin\mongod.exe -dbpath d:\mongodb\blog` ，这样我们以后只需运行桌面上的 `启动mongodb.bat` 就可启动数据库了。
 
+*Mac下创建存储目录：在 `mongodb\bin` 目录下使用命令`mkdir -p /data/db`，在“/”下创建data/db目录，这个是放置mongoDB数据的目录，通过 `./mongod` 来启动数据库，注意窗口不要关闭。另外打开一个终端窗口，同样为了方便起见，进入"bin"目录，运行命令`./mongo`，这时可以看到mongoDB的控制台在终端上出现了，这时就可以使用任意mongoDB的命令操作mongoDB数据了。
+
 ### 连接MongoDB ###
 
 数据库虽然安装并启动成功了，但我们需要连接数据库后才能使用数据库。怎么才能在 Node.js 中使用 MongoDb 呢？我们使用官方提供的 node-mongodb-native 模块，打开 package.json，在 dependencies 中添加一行代码： 
