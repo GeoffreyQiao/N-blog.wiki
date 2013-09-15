@@ -36,6 +36,10 @@
       "title": title
     }, {
       $inc: {"pv": 1}
+    }, function (err, res) {
+      if (err) {
+        callback(err);
+      }
     });
 
 更多关于 `$inc` 的知识请参阅《mongodb权威指南》。
