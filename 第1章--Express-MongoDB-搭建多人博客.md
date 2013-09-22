@@ -108,7 +108,7 @@ application/x-www-form-urlencoded, 和 multipart/form-data。
 
     app.get('/', function(req, res){
       res.render('index', { title: 'Express' });
-    };)
+    });
 
 **res.render('index', { title: 'Express' })**：调用 ejs 模板引擎解析 views/index.ejs（因为我们之前通过 `app.set('views', __dirname + '/views')` 设置了模版文件默认存储在 views 下），并传入一个对象作为参数，这个对象只有一个属性 title ，它的值为字符串 Express ，即用字符串 Express 替换 views/index.ejs 中所有 title 变量，后面我们将会了解更多关于模板引擎的内容。  
 
