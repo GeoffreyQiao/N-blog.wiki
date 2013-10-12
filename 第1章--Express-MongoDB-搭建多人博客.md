@@ -732,7 +732,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
           //将用户数据插入 users 集合
           collection.insert(user, {safe: true}, function (err, user) {
             mongodb.close();//关闭数据库
-            callback(null);//成功！err 为 null
+            callback(null, user[0]);//成功！err 为 null，并返回存储后的文档
           });
         });
       });
@@ -800,12 +800,12 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
           return res.redirect('/reg');//用户名存在则返回注册页
         }
         //如果不存在则新增用户
-        newUser.save(function (err) {
+        newUser.save(function (err, user) {
           if (err) {
             req.flash('error', err);
             return res.redirect('/reg');
           }
-          req.session.user = newUser;//用户信息存入 session
+          req.session.user = user;//用户信息存入 session
           req.flash('success', '注册成功!');
           res.redirect('/');//注册成功后返回主页
         });
@@ -1001,12 +1001,12 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
             return res.redirect('/reg');//用户名存在则返回注册页
           }
           //如果不存在则新增用户
-          newUser.save(function (err) {
+          newUser.save(function (err, user) {
             if (err) {
               req.flash('error', err);
               return res.redirect('/reg');
             }
-            req.session.user = newUser;//用户信息存入 session
+            req.session.user = user;//用户信息存入 session
             req.flash('success', '注册成功!');
             res.redirect('/');//注册成功后返回主页
           });
