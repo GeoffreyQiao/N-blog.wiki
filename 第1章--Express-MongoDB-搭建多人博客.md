@@ -1186,7 +1186,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
           }).toArray(function (err, docs) {
             mongodb.close();
             if (err) {
-              callback(err);//失败！返回 err
+              return callback(err);//失败！返回 err
             }
             callback(null, docs);//成功！以数组形式返回查询的结果
           });
