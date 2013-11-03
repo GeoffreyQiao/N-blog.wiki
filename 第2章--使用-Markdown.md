@@ -11,7 +11,7 @@
         "start": "node app.js"
       },
       "dependencies": {
-        "express": "3.3.8",
+        "express": "*",
         "ejs": "*",
         "mongodb": "*",
         "connect-mongo": "*",
@@ -20,7 +20,7 @@
       }
     }
 
-`npm install` 安装 markdown 模块。
+使用 `npm install` 安装 markdown 模块。
 
 打开 post.js，在 `mongodb = require('./db')` 后添加一行代码：
 
@@ -35,9 +35,11 @@
 
 现在我们就可以使用 markdown 发表文章了。
 
-**注意**：每当我们给博客添加新功能后，都要清空数据库（即删除 D:\mongodb\blog 文件夹里所有文件）再启动我们的博客。以后每一章都是如此，后面便不再赘述。运行我们的博客，示例：
+**注意**：每当我们给博客添加新功能后，都要清空数据库（即删除 D:\mongodb\blog 文件夹里所有文件）再启动我们的博客。以后每一章都是如此，后面便不再赘述。
 
-**发表前：**
+运行我们的博客，如图所示：
+
+**发表前**
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/2.1.jpg?raw=true)
 
