@@ -66,7 +66,7 @@ Heroku 是一个主流的 PaaS 提供商，在开发人员中广受欢迎。这�
 
 点击 **Create a new app** ，填写独一无二的应用名称后，点击 **creat app** 即创建成功，然后点击 **Finish up** 。
 
-此时跳转回控制面板页，并且可以看到我们创建的应用了。我们通过 **应用名称.herokuapp.com** 即可访问我们的应用主页。如图所示：
+此时跳转到控制面板页，并且可以看到我们创建的应用了。我们通过 **应用名称.herokuapp.com** 即可访问我们的应用主页。如图所示：
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/19.3.jpg?raw=true)
 
@@ -84,7 +84,7 @@ Heroku Toolbelt 下载地址：[https://toolbelt.heroku.com/](https://toolbelt.h
 
 安装成功后，打开 Git Bash ，输入 `heroku login` ，然后输入在 Heroku 注册的帐号和密码进行登录。Git 会检测是否有 SSH 密钥，如果有，则使用此密钥并上传，如果没有，则创建一个密钥并上传。
 
-**注意**：SSH 密钥通常用于授予用户访问服务器的权限。可将它们用于某些配置中，以便无需密码即可访问服务器。许多 PaaS 提供商都使用了此功能。
+**Tips**：SSH 密钥通常用于授予用户访问服务器的权限。可将它们用于某些配置中，以便无需密码即可访问服务器。许多 PaaS 提供商都使用了此功能。
 
 
 ### Procfile ###
@@ -108,7 +108,7 @@ Heroku Toolbelt 下载地址：[https://toolbelt.heroku.com/](https://toolbelt.h
 
 **注意**：将 yourAppName 修改为你自己的应用名。
 
-在 push 到 heroku 服务器之前，我们还需要做一个工作。由于我国某些政策的原因，我们需切换到 **~/.ssh/** 目录下，新建一个 **config** 文件，内容如下：
+在 push 到 heroku 服务器之前，我们还需要做一个工作。由于我国某些政策的原因，我们需到 **~/.ssh/** 目录下，新建一个 **config** 文件，内容如下：
 
     Host heroku.com
     User yourName
