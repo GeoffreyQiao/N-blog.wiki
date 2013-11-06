@@ -26,7 +26,7 @@ windows 下打开 cmd 切换到 D 盘，输入：
 
     $ express -e blog
 
-**注意**：express 3.* 中使用 ejs 不再是 -t 而是 -e，可以输入 `express -h` 查看。
+**注意**：express 3.* 中使用 ejs 不再是 `-t ejs` 而是 `-e`，可以输入 `express -h` 查看。
 
 初始化一个 blog 项目后，然后输入：
 
@@ -115,7 +115,21 @@ windows 下打开 cmd 切换到 D 盘，输入：
 
 假如你去掉这一行代码，不管你怎么刷新网页，终端都只有一行 **Express server listening on port 3000**。  
 **app.use(express.bodyParser())**：connect 内建的中间件，用来解析请求体，支持 application/json，
-application/x-www-form-urlencoded, 和 multipart/form-data。  
+application/x-www-form-urlencoded, 和 multipart/form-data。
+
+**注意**：最新的 Express 生成的工程也许删除了 `app.use(express.bodyParser())` ，使用了：
+
+    app.use(express.json());
+    app.use(express.urlencoded());
+
+其实，`app.use(express.bodyParser())` 相当于：
+
+    app.use(express.json());
+    app.use(express.urlencoded());
+    app.use(express.multipart());
+
+这里我们仍然使用 `bodyParser` ，删除 `app.use(express.json());` 和 `app.use(express.urlencoded());`，添加 `app.use(express.bodyParser())`。
+
 **app.use(express.methodOverride())**：connect 内建的中间件，可以协助处理 POST 请求，伪装 PUT、DELETE 和其他 HTTP 方法。  
 **app.use(app.router)**：调用路由解析的规则。  
 **app.use(express.static(path.join(__dirname, 'public')))**：connect 内建的中间件，设置根目录下的 public 文件夹为存放 image、css、js 等静态文件的目录。  
@@ -510,7 +524,7 @@ MongoDB 没有关系型数据库中行和表的概念，不过有类似的文档
 
     mongod -dbpath d:\mongodb\blog
 
-以上命令的意思是：设置 blog 文件夹作为我们工程的存储目录并启动。为了方便以后使用数据库，我们在桌面上新建 **启动mongodb.bat** ，并写入
+以上命令的意思是：设置 blog 文件夹作为我们工程的存储目录并启动。为了方便以后使用数据库，我们在桌面上新建 **启动mongodb.bat** ，并写入：
 
     d:\mongodb\bin\mongod.exe -dbpath d:\mongodb\blog
 
@@ -880,7 +894,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.11.jpg?raw=true)
 
-这样我们并不知道是否注册成功，我们查看数据库中是否存入了用户的信息，打开一个命令行切换到 d:\mongodb\bin\mongo （保证数据库已打开的前提下），输入：
+这样我们并不知道是否注册成功，我们查看数据库中是否存入了用户的信息，打开一个命令行切换到 d:\mongodb\bin\ （保证数据库已打开的前提下），输入：
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.12.jpg?raw=true)
 
