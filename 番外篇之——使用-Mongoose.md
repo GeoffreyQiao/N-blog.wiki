@@ -89,4 +89,13 @@ Mongoose 是 MongoDB 数据库的模型工具，为 Node.js 设计，工作于�
 
     module.exports = User;
 
+**注意**：Mongoose 会自动为每一个文档添加一个 `__v` 即 versionKey （版本锁），如下所示：
+
+    > db.users.find()
+    { "name" : "nswbmw", "password" : "d41d8cd98f00b204e9800998ecf8427e", "email" :
+    "gxqzk@126.com", "head" : "http://www.gravatar.com/avatar/11c35a5b58d99d2c8a9501
+    65b795917d?s=48", "_id" : ObjectId("527ae6e8d38086540a000001"), "__v" : 0 }
+
+关于 versionKey 的使用详见： [http://mongoosejs.com/docs/guide.html#versionKey](http://mongoosejs.com/docs/guide.html#versionKey) 。
+
 读者可自行完成剩余的修改工作。
