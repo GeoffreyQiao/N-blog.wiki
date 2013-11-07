@@ -1324,7 +1324,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.17.jpg?raw=true)
 
-**Tips**：Robomongo 是一个基于 Shell 的跨平台开源 MongoDB 管理工具。嵌入了 JavaScript 引擎和 MongoDB mogo 。只要你会使用 mongo shell ，你就会使用 Robomongo。提供语法高亮、自动完成、差别视图等。
+**Tips**：Robomongo 是一个基于 Shell 的跨平台开源 MongoDB 管理工具。嵌入了 JavaScript 引擎和 MongoDB mongo 。只要你会使用 mongo shell ，你就会使用 Robomongo。提供语法高亮、自动完成、差别视图等。
 
 以 Windows 下为例，下载安装 Robomongo 。运行我们的博客，注册一个用户并发表几篇文章，初次打开 Robomongo ，点击 **Create** 创建一个名为 blog （名字自定）的数据库链接（默认监听 localhost:27017），点击 **Connect** 就连接到数据库了。如图所示：
 
