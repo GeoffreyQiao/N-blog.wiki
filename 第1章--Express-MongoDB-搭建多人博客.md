@@ -40,7 +40,7 @@ Windows 下打开 cmd 切换到 D 盘，输入：
 
     $ node app
 
-此时命令行中会显示 **Express server listening on port 3000**，在浏览器里访问 `localhost:3000`，如下所示：
+此时命令行中会显示 **Express server listening on port 3000**，在浏览器里访问 localhost:3000，如下所示：
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.2.jpg?raw=true)
 
