@@ -125,4 +125,4 @@ Heroku Toolbelt 下载地址：[https://toolbelt.heroku.com/](https://toolbelt.h
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/19.4.jpg?raw=true)
 
-**注意**：假如出现了 **Application Error**，可能是没有启动应用，到应用面板页勾选 **web node app.js** ，然后点击 **Apply Changes** 启动应用。
+**注意**：假如出现了 **Application Error**，可能是没有启动应用，到应用面板页勾选 **web node app.js** ，然后点击 **Apply Changes** 启动应用。还需注意的一点是，Heroku 貌似会定期删除上传的图片。
