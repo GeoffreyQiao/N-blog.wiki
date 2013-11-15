@@ -59,7 +59,7 @@ Async 包括三部分：
 
 并 `npm install` 安装 Async 包。
 
-在使用 Async 之前，我们先学习下 `async.waterfall` 的基本用法。
+在使用 Async 之前，我们有必要先学习下 `async.waterfall` 的基本用法。
 
 `waterfall(tasks, [callback])` ：多个函数依次执行，且前一个的输出为后一个的输入，即每一个函数产生的值，都将传给下一个函数。如果中途出错，后面的函数将不会被执行。错误信息以及之前产生的结果，将传给 waterfall 最终的 callback，一个简单的例子：
 
@@ -175,4 +175,6 @@ Async 包括三部分：
       });
     };
 
-关于 Async 的使用详见 [https://github.com/caolan/async](https://github.com/caolan/async) ，读者可自行完成剩余的修改工作。
+关于 Async 的使用详见 [https://github.com/caolan/async](https://github.com/caolan/async) 。
+
+读者可自行完成剩余的修改工作。
