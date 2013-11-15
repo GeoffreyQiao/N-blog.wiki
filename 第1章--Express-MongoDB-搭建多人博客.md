@@ -22,7 +22,7 @@ express 是 Node.js 上最流行的 Web 开发框架，正如他的名字一样�
 
 我们约定今后的学习把 D:\blog 文件夹作为我们的工程目录。
 
-windows 下打开 cmd 切换到 D 盘，输入：
+Windows 下打开 cmd 切换到 D 盘，输入：
 
     $ express -e blog
 
@@ -171,7 +171,7 @@ application/x-www-form-urlencoded, 和 multipart/form-data。
 
     app.get('/', function(req, res){
       res.render('index', { title: 'Express' });
-    };)
+    });
 
 这段代码的意思是当访问主页时，调用 ejs 模板引擎，来渲染 index.ejs 模版文件（即将 title 变量全部替换为字符串 Express），生成静态页面并显示在浏览器中。 
 
