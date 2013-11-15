@@ -147,6 +147,6 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
 
 通过设置 `layout: false` 就取消了自动加载 layout.hbs 页面布局模版。
 
-至此，我们通过采用 layout 的方式实现了视图文件的加载及渲染，express3-handlebars 还提供了另一种类似于 EJS 中 include 的加载方式——使用 partial ，即使用 `{{> someTemplate}}` 即可加载 someTemplate.hbs 文件，详细使用见 [https://github.com/ericf/express3-handlebars](https://github.com/ericf/express3-handlebars)。
+至此，我们通过采用 layout 的方式实现了视图文件的加载及渲染，express3-handlebars 还提供了另一种类似于 EJS 中 include 的加载方式——使用 partial ，前面的修改中我们并没有添加分页模版（paging.hbs），要想引入分页模版使用 `{{> paging}}` 即可。详细使用见 [https://github.com/ericf/express3-handlebars](https://github.com/ericf/express3-handlebars)。
 
 读者可自行完成剩余的修改工作。
