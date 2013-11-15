@@ -1,4 +1,4 @@
-现在我们来给博客添加支持 markdown 发表文章的功能。  
+现在，我们来给博客添加支持 markdown 发表文章的功能。  
 假如你不还熟悉 markdown，请转到：[http://wowubuntu.com/markdown/](http://wowubuntu.com/markdown/)
 
 打开 package.json ，添加一行代码：
