@@ -1,6 +1,6 @@
 ## 学习环境 ##
 
-**Node.js** ： 0.10.21 +
+**Node.js** ： 0.10.22 +
 
 **Express** ： 3.4.4 +
 
@@ -18,7 +18,7 @@ express 是 Node.js 上最流行的 Web 开发框架，正如他的名字一样�
 
 ### 新建一个工程 ###
 
-笔者是在 Windows 下开发和撰写的教程，假如你在其他 Linux 操作系统下开发应用，本教程也几乎同样适用。
+笔者是在 Windows 下开发和撰写的教程，假如你在 Linux 或 Mac 操作系统下开发应用，本教程也几乎同样适用。
 
 我们约定今后的学习把 D:\blog 文件夹作为我们的工程目录。
 
@@ -26,9 +26,9 @@ windows 下打开 cmd 切换到 D 盘，输入：
 
     $ express -e blog
 
-**注意**：express 3.* 中使用 ejs 不再是 `-t ejs` 而是 `-e`，可以输入 `express -h` 查看。
+**注意**：express 3.x 中使用 ejs 不再是 `-t ejs` 而是 `-e`，可以输入 `express -h` 查看。
 
-初始化一个 blog 项目后，然后输入：
+然后输入：
 
     $ cd blog & npm install
 
@@ -57,7 +57,7 @@ windows 下打开 cmd 切换到 D 盘，输入：
 **node_modules**：存放 package.json 中安装的模块，当你在 package.json 添加依赖的模块并安装后，存放在这个文件夹下  
 **public**：存放 image、css、js 等文件  
 **routes**：存放路由文件  
-**views**：存放模版文件  
+**views**：存放视图文件或者说模版文件
 
 打开 app.js，让我们看看里面究竟有什么东西：
 
@@ -96,15 +96,17 @@ windows 下打开 cmd 切换到 D 盘，输入：
       console.log('Express server listening on port ' + app.get('port'));
     });
 
-这里我们通过 `require()` 加载了 express、http、path 模块，以及 routes 文件夹下的 index.js 和 user.js 文件。更多关于模块及模块加载顺序的信息请查阅 [Modules API](http://nodejs.org/api/all.html#all_modules)。
+这里我们通过 `require()` 加载了 express、http、path 模块，以及 routes 文件夹下的 index.js 和 user.js 文件。更多关于模块及模块加载顺序的信息请查阅官方文档的 [Modules](http://nodejs.org/api/all.html#all_modules) 章节。
 
-因为 express 框架是依赖 connect 框架（一个 Node.js 的中间件框架）创建而成的，以下内容可查阅：
+因为 express 框架是严重依赖 connect 框架（一个 Node.js 的中间件框架）创建而成的，所以我们可查阅：
 
 - connect 文档： [http://www.senchalabs.org/connect/](http://www.senchalabs.org/connect/)
 - express 文档： [http://expressjs.com/api.html](http://expressjs.com/api.html)
- 
+
+了解更多内容。
+
 **app.set('port', process.env.PORT || 3000)**：设置端口为 `process.env.PORT` 或 `3000`。  
-**app.set('views', \_\_dirname + '/views')**：设置 views 文件夹为存放视图文件的目录，即存放模板文件的地方，\_\_dirname 为全局变量，存储着当前正在执行脚本所在的目录名。  
+**app.set('views', \_\_dirname + '/views')**：设置 views 文件夹为存放视图文件的目录，即存放模板文件的地方，\_\_dirname 为全局变量，存储当前正在执行的脚本所在的目录。  
 **app.set('view engine', 'ejs')**：设置视图模版引擎为 ejs。   
 **app.use(express.favicon())**：connect 内建的中间件，使用默认的 favicon 图标，如果想使用自己的图标，需改为 `app.use(express.favicon(__dirname + '/public/images/favicon.ico'));` 这里我们把自定义的 favicon.ico 放到了 /public/images 文件夹下。  
 **app.use(express.logger('dev'))**：connect 内建的中间件，在开发环境下使用，在终端显示简单的日志，比如在启动 app.js 后访问 localhost:3000，终端会输出：
@@ -132,27 +134,32 @@ application/x-www-form-urlencoded, 和 multipart/form-data。
 
 **app.use(express.methodOverride())**：connect 内建的中间件，可以协助处理 POST 请求，伪装 PUT、DELETE 和其他 HTTP 方法。  
 **app.use(app.router)**：调用路由解析的规则。  
-**app.use(express.static(path.join(__dirname, 'public')))**：connect 内建的中间件，设置根目录下的 public 文件夹为存放 image、css、js 等静态文件的目录。  
-**if ('development' == app.get('env')) {app.use(express.errorHandler());}**：开发环境下的错误处理，输出错误信息。  
-**app.get('/', routes.index)**：路由控制器，如果用户访问 `'/'` （主页），则由 routes.index 来处理，routes/index.js 内容如下：
+**app.use(express.static(path.join(__dirname, 'public')))**：connect 内建的中间件，设置根目录下的 public 文件夹为存放 image、css、js 等静态文件的目录。
+  
+    if ('development' == app.get('env')) {
+      app.use(express.errorHandler());
+    }
+
+开发环境下的错误处理，输出错误信息。  
+**app.get('/', routes.index)**：路由控制器，如果用户访问 `/` （主页），则由 routes.index 来处理，routes/index.js 内容如下：
 
     exports.index = function(req, res){
       res.render('index', { title: 'Express' });
     };
 
-通过 exports.index 导出 index 函数接口，`app.get('/', routes.index)` 相当于：
+通过 `exports.index` 导出 index 函数接口，`app.get('/', routes.index)` 相当于：
 
     app.get('/', function(req, res){
       res.render('index', { title: 'Express' });
     });
 
-**res.render('index', { title: 'Express' })**：使用 ejs 模板引擎解析 views/index.ejs（因为我们之前通过 `app.set('views', __dirname + '/views')` 设置了模版文件默认存储在 views 下），并传入一个对象，这个对象只有一个 title 属性，它的值为字符串 'Express' ，即用字符串 'Express' 替换 views/index.ejs 中所有 title 变量，后面我们将会了解更多关于模板引擎的内容。  
+**res.render('index', { title: 'Express' })**：使用 ejs 模板引擎解析 views/index.ejs（因为我们之前通过 `app.set('views', __dirname + '/views')` 设置了模版文件默认存储在 views 文件夹下），并传入一个对象，这个对象只有一个 title 属性，它的值为字符串 Express ，即用字符串 Express 替换 views/index.ejs 中所有 title 变量，这就是我们所说的渲染视图，或者说渲染模版。后面我们将会了解更多关于模板引擎的内容。  
 
     http.createServer(app).listen(app.get('port'), function(){
       console.log('Express server listening on port ' + app.get('port'));
     });
 
-这段代码的意思是创建 http 服务器并监听 3000 端口，成功后在命令行中显示 **Express server listening on port 3000**，然后我们就可以通过在浏览器访问 localhost:3000 了。
+这段代码的意思是创建 http 服务器并监听 3000 端口，成功后在命令行中显示 **Express server listening on port 3000**，然后我们就可以在浏览器访问 localhost:3000 了。
 
 这一小节我们学习了如何创建一个工程并启动它，了解了工程的大体结构，下一节我们将学习 express 的基本使用及路由控制。
 
@@ -160,7 +167,7 @@ application/x-www-form-urlencoded, 和 multipart/form-data。
 
 ### 工作原理 ###
 
-上面提到过 app.js 中 `app.get('/', routes.index)` 可以用以下代码取代：
+前面提到过 app.js 中 `app.get('/', routes.index)` 可以用以下代码取代：
 
     app.get('/', function(req, res){
       res.render('index', { title: 'Express' });
@@ -189,13 +196,13 @@ application/x-www-form-urlencoded, 和 multipart/form-data。
       });
     };
 
-现在，再运行你的 app，你会发现主页毫无二致。这里我们通过 `module.exports` 导出了一个函数接口，并且在 app.js 中通过 `require` 加载和 `routes(app)` 调用。
+现在，再运行你的 app，你会发现主页毫无二致。这里我们在 routes/index.js 中通过 `module.exports` 导出了一个函数接口，在 app.js 中通过 `require` 加载了 index.js 然后通过 `routes(app)` 调用了 index.js 导出的函数。
 
 ### 路由规则 ###
 
-express 封装了多种 http 请求方式，我们主要只使用 `get` 和 `post` 两种。
+express 封装了多种 http 请求方式，我们主要只使用 `get` 和 `post` 两种，即 `app.get()` 和 `app.post()` 。
 
-get 和 post 的第一个参数都为请求的路径，第二个参数为处理请求的回调函数，回调函数有两个参数分别是 req 和 res，代表请求信息和响应信息 。路径请求及对应的获取路径有以下几种形式：  
+`app.get()` 和 `app.post()` 的第一个参数都为请求的路径，第二个参数为处理请求的回调函数，回调函数有两个参数分别是 req 和 res，代表请求信息和响应信息 。路径请求及对应的获取路径有以下几种形式：  
 
 **req.query**  
 
@@ -253,11 +260,11 @@ get 和 post 的第一个参数都为请求的路径，第二个参数为处理�
 不难看出：
 
 - `req.query`： 处理 get 请求，获取 get 请求参数
-- `req.params`： 处理 /:xxx 形式的 get 请求，获取 get 请求参数
+- `req.params`： 处理 /:xxx 形式的 get 或 post 请求，获取请求参数
 - `req.body`： 处理 post 请求，获取 post 请求体
-- `req.param()`： 可以处理 get 和 post 请求，但查找优先级由高到低为req.params→req.body→req.query  
+- `req.param()`： 处理 get 和 post 请求，但查找优先级由高到低为 req.params→req.body→req.query  
 
-路径规则还支持正则表达式，更多请查阅 [Express API](http://expressjs.com/api.html) 。
+路径规则还支持正则表达式，更多请查阅 [Express 官方文档](http://expressjs.com/api.html) 。
 
 ### 添加路由规则 ###
 
@@ -305,14 +312,16 @@ ejs 是模板引擎的一种，也是我们这个教程中使用的模板引擎�
 
 ### 使用模板引擎 ###
 
-前面我们通过以下两行代码设置了模板引擎和页面模板的存储位置：
+前面我们通过以下两行代码设置了模板文件的存储位置和使用的模板引擎：
 
     app.set('views', __dirname + '/views');
     app.set('view engine', 'ejs');
 
-**注意**：我们通过 `express -e blog` 只是初始化了一个使用 ejs 模板引擎的工程而已，比如 node_modules 下添加了 ejs 模块，views 文件夹下有 index.ejs 。并不是说强制该工程使用 ejs 不能使用 jade，真正指定使用哪个模板引擎的是 `app.set('view engine', 'ejs');` 。
+**注意**：我们通过 `express -e blog` 只是初始化了一个使用 ejs 模板引擎的工程而已，比如 node_modules 下添加了 ejs 模块，views 文件夹下有 index.ejs 。并不是说强制该工程只能使用 ejs 不能使用其他的模板引擎比如 jade，真正指定使用哪个模板引擎的是 `app.set('view engine', 'ejs');` 。
 
-在 routes/index.js 中通过调用 `res.render()` 渲染模版，并将其产生的页面直接返回给客户端。它接受两个参数，第一个是模板的名称，即 views 目录下的模板文件名，扩展名 .ejs 可选。第二个参数是传递给模板的数据，用于模板翻译。
+在 routes/index.js 中通过调用 `res.render()` 渲染模版，并将其产生的页面直接返回给客户端。它接受两个参数，第一个是模板的名称，即 views 目录下的模板文件名，扩展名 .ejs 可选。第二个参数是传递给模板的数据对象，用于模板翻译。
+
+打开 views/index.ejs ，内容如下：
 
 **index.ejs** 
 
@@ -344,7 +353,7 @@ ejs 是模板引擎的一种，也是我们这个教程中使用的模板引擎�
       </body>
     </html>
 
-**注意**：我们设置了静态文静目录为 public 文件夹（`app.use(express.static(path.join(__dirname, 'public')))`），所以上面代码中的 `href='/stylesheets/style.css'` 就相当于 `href='public/stylesheets/style.css'` 。 
+**注意**：我们通过 `app.use(express.static(path.join(__dirname, 'public')))` 设置了静态文静目录为 public 文件夹，所以上面代码中的 `href='/stylesheets/style.css'` 就相当于 `href='public/stylesheets/style.css'` 。 
 
 ejs 的标签系统非常简单，它只有以下三种标签： 
 
@@ -352,9 +361,9 @@ ejs 的标签系统非常简单，它只有以下三种标签：
 - <%= code %>：显示替换过 HTML 特殊字符的内容。  
 - <%- code %>：显示原始 HTML 内容。  
 
-**注意**： `<%= code %>` 和 `<%- code %>` 的区别，当变量 code 为字符串时，两者没有区别。当 code 比如为 `<h1>hello</h1>` 时，`<%= code %>` 会原样输出 `<h1>hello</h1>`，而 `<%- code %>` 则会输出 H1 大的 hello 字符串。  
+**注意**： `<%= code %>` 和 `<%- code %>` 的区别，当变量 code 为普通字符串时，两者没有区别。当 code 比如为 `<h1>hello</h1>` 这种字符串时，`<%= code %>` 会原样输出 `<h1>hello</h1>`，而 `<%- code %>` 则会显示 H1 大的 hello 字符串。  
 
-另附 ejs 的官方示例：  
+我们可以在 `<%  %>` 内使用 JavaScript 代码。下面是 ejs 的官方示例：  
 
 **The Data**  
 
@@ -376,11 +385,11 @@ ejs 的标签系统非常简单，它只有以下三种标签：
       <li>duster</li>
     </ul>
 
-我们可以用上述三种方式实现页面模板系统能实现的任何内容。
+我们可以用上述三种标签实现页面模板系统能实现的任何内容。
 
 ### 页面布局 ###
 
-Express 3.* 中我们不再使用 layout.ejs 进行页面布局，转而使用 include 来替代。include 的简单使用如下：  
+Express 3.x 中我们不再使用 layout.ejs 进行页面布局，转而使用 include 来替代。include 的简单使用如下：  
 
 **index.ejs**
 
@@ -416,7 +425,7 @@ Express 3.* 中我们不再使用 layout.ejs 进行页面布局，转而使用 i
 登陆后：主页左侧导航显示 home、post、logout，右侧显示已发表的文章、发表日期及作者。  
 用户登录、注册、发表成功以及登出后都返回到主页。  
 
-**用户登陆前**：
+**未登录**：
 
 主页：  
 
@@ -430,7 +439,7 @@ Express 3.* 中我们不再使用 layout.ejs 进行页面布局，转而使用 i
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.8.jpg?raw=true)
 
-**用户登录后**：
+**登录后**：
 
 主页:
 
@@ -524,7 +533,7 @@ MongoDB 没有关系型数据库中行和表的概念，不过有类似的文档
 
     mongod -dbpath d:\mongodb\blog
 
-以上命令的意思是：设置 blog 文件夹作为我们工程的存储目录并启动。为了方便以后使用数据库，我们在桌面上新建 **启动mongodb.bat** ，并写入：
+以上命令的意思是：设置 blog 文件夹作为我们工程的存储目录并启动数据库。为了方便以后使用数据库，我们在桌面上新建 **启动mongodb.bat** ，并写入：
 
     d:\mongodb\bin\mongod.exe -dbpath d:\mongodb\blog
 
@@ -550,7 +559,7 @@ MongoDB 没有关系型数据库中行和表的概念，不过有类似的文档
 
 然后运行 `npm install` 更新依赖的模块，稍等片刻后 mongodb 模块就下载并安装完成了。  
 
-接下来在工程的根目录中创建 settings.js 文件，用于保存该项目的配置信息，比如数据库的连接信息。我们将数据库命名为 blog，因为数据库服务器在本地，所以 settings.js 文件的内容如下：
+接下来在工程的根目录中创建 settings.js 文件，用于保存该博客工程的配置信息，比如数据库的连接信息。我们将数据库命名为 blog，因为数据库服务器在本地，所以 settings.js 文件的内容如下：
 
     module.exports = { 
       cookieSecret: 'myblog', 
@@ -568,7 +577,7 @@ MongoDB 没有关系型数据库中行和表的概念，不过有类似的文档
         Server = require('mongodb').Server;
     module.exports = new Db(settings.db, new Server(settings.host, Connection.DEFAULT_PORT), {safe: true});
 
-其中 `new Db(settings.db, new Server(settings.host, Connection.DEFAULT_PORT), {safe: true});` 通过设置数据库名、数据库地址和数据库端口创建了一个数据库连接实例，并通过 `module.exports` 导出该实例。这样，我们就可以通过 `require` 这个文件来对数据库进行读写了。
+其中通过 `new Db(settings.db, new Server(settings.host, Connection.DEFAULT_PORT), {safe: true});` 设置数据库名、数据库地址和数据库端口创建了一个数据库连接实例，并通过 `module.exports` 导出该实例。这样，我们就可以通过 require 这个文件来对数据库进行读写了。
 
 ### 会话支持 ###
 
@@ -577,7 +586,7 @@ MongoDB 没有关系型数据库中行和表的概念，不过有类似的文档
 > 为了在无状态的 HTTP 协议之上实现会话，Cookie 诞生了。Cookie 是一些存储在客户端的信息，每次连接的时候由浏览器向服务器递交，服务器也向浏览器发起存储 Cookie 的请求，依靠这样的手段服务器可以识别客户端。我们通常意义上的 HTTP 会话功能就是这样实现的。具体来说，浏览器首次向服务器发起请求时，服务器生成一个唯一标识符并发送给客户端浏览器，浏览器将这个唯一标识符存储在 Cookie 中，以后每次再发起请求，客户端浏览器都会向服务器传送这个唯一标识符，服务器通过这个唯一标识符来识别用户。 对于开发者来说，我们无须关心浏览器端的存储，需要关注的仅仅是如何通过这个唯一标识符来识别用户。很多服务端脚本语言都有会话功能，如 PHP，把每个唯一标识符存储到文件中。
 ><p align="right">——《Node.js开发指南》</p> 
 
-express 也提供了会话中间件，默认情况下是把用户信息存储在内存中，但我们既然已经有了 MongoDB，不妨把会话信息存储在数据库中，便于持久维护。为了使用这一功能，我们首先要获取一个叫做 connect-mongo （参见 [https://github.com/kcbanner/connect-mongo](https://github.com/kcbanner/connect-mongo)）的模块，在 package.json 中添加一行代码： 
+express 也提供了会话中间件，默认情况下是把用户信息存储在内存中，但我们既然已经有了 MongoDB，不妨把会话信息存储在数据库中，便于持久维护。为了使用这一功能，我们首先要获取一个叫做 connect-mongo （[https://github.com/kcbanner/connect-mongo](https://github.com/kcbanner/connect-mongo)）的模块，在 package.json 中添加一行代码： 
 
     {
       "name": "blog",
@@ -611,22 +620,23 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
       })
     }));
 
-其中 `express.cookieParser()` 是 Cookie 解析的中间件。`express.session()` 则提供会话支持，secret 用来防止篡改 cookie，key 的值为 cookie 的名字，通过设置 cookie 的 maxAge 值设定 cookie 的生存期，这里我们设置 cookie 的生存期为 30 天，设置它的 store 参数为 MongoStore 实例，把会话信息存储到数据库中，以避免丢失。在后面的小节中，我们可以通过 req.session 获取当前用户的会话对象，以维护用户相关的信息。
+其中 `express.cookieParser()` 是 Cookie 解析的中间件。`express.session()` 则提供会话支持，secret 用来防止篡改 cookie，key 的值为 cookie 的名字，通过设置 cookie 的 maxAge 值设定 cookie 的生存期，这里我们设置 cookie 的生存期为 30 天，设置它的 store 参数为 MongoStore 实例，把会话信息存储到数据库中，以避免丢失。在后面的小节中，我们可以通过 req.session 获取当前用户的会话对象，获取用户的相关信息。
 
 ## 注册和登陆 ##
 
-我们已经准备好了数据库访问和会话存储的相关信息，接下来我们完成用户注册和登录功能。
+我们已经准备好了数据库访问和会话的相关信息，接下来我们完成用户注册和登录功能。
 
 ### 页面设计 ###
 
-首先我们来完成主页、登录页和注册页的页面设计。  
+首先我们来完成主页、登录页和注册页的页面设计。
+
 修改 views/index.ejs 如下：  
 
     <%- include header %>
     这是主页
     <%- include footer %>
 
-在 views 下新建 header.ejs，添加如下代码：
+在 views 文件夹下新建 header.ejs，添加如下代码：
 
     <!DOCTYPE html>
     <html>
@@ -649,7 +659,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
     <article>
 
-在 views 下新建 footer.ejs，添加如下代码：
+新建 footer.ejs，添加如下代码：
 
     </article>
     </body>
@@ -718,7 +728,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 安装 supervisor 。使用 supervisor 命令启动 app.js：
 
-    $ supervisor app.js
+    $ supervisor app
 
 我们可以将 **启动app.bat** 修改为 `supervisor d:\blog\app`。
 
@@ -726,11 +736,11 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 ### 页面通知 ###
 
-接下来我们实现用户的注册和登陆，在这之前我们需要引入 flash 模块来实现页面通知的功能（即成功与错误信息的显示）。  
+接下来我们实现用户的注册和登陆，在这之前我们需要引入 flash 模块来实现页面通知（即成功与错误信息的显示）的功能。  
 
 **什么是 flash?**
 
-我们所说的 flash 即 connect-flash 模块（详见 [https://github.com/jaredhanson/connect-flash](https://github.com/jaredhanson/connect-flash)），flash 是一个在 session 中用于存储信息的特定区域。信息写入 flash ，下一次显示完毕后即被清除。典型的应用是结合重定向的功能，确保信息是提供给下一个被渲染的页面。这个中间件是从 Express 2.* 提取出来的，Express 3.* 不再支持，但是通过 connect-flash 模块可以实现这个功能。
+我们所说的 flash 即 connect-flash 模块（[https://github.com/jaredhanson/connect-flash](https://github.com/jaredhanson/connect-flash)），flash 是一个在 session 中用于存储信息的特定区域。信息写入 flash ，下一次显示完毕后即被清除。典型的应用是结合重定向的功能，确保信息是提供给下一个被渲染的页面。这个中间件是从 Express 2.x 提取出来的，Express 3.x 不再支持，但是通过 connect-flash 模块可以实现这个功能。
 
 在 package.json 添加一行代码：
 
@@ -750,7 +760,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
       }
     }
 
-然后 `npm install` 安装 flash 模块，修改 app.js ，在 `var settings = require('./settings');` 后添加：
+然后 `npm install` 安装 connect-flash 模块。修改 app.js ，在 `var settings = require('./settings');` 后添加：
 
     var flash = require('connect-flash');
 
@@ -801,7 +811,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
           }, function (err, user) {
             mongodb.close();
             if (err) {
-              return callback(err);
+              return callback(err);//错误，返回 err 信息
             }
             callback(null, user[0]);//成功！err 为 null，并返回存储后的用户文档
           });
@@ -828,7 +838,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
           }, function (err, user) {
             mongodb.close();
             if (err) {
-              return callback(err);//失败！返回 err
+              return callback(err);//失败！返回 err 信息
             }
             callback(null, user);//成功！返回查询的用户信息
           });
@@ -838,7 +848,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 我们通过 `User.prototype.save` 实现了用户信息的存储，通过 `User.get` 实现了用户信息的读取。
 
-打开 routes/index.js ，在最前面添加如下代码：  
+打开 index.js ，在最前面添加如下代码：  
 
     var crypto = require('crypto'),
         User = require('../models/user.js');
@@ -854,7 +864,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
       //检验用户两次输入的密码是否一致
       if (password_re != password) {
         req.flash('error', '两次输入的密码不一致!'); 
-        return res.redirect('/reg');//返回主册页
+        return res.redirect('/reg');//返回注册页
       }
       //生成密码的 md5 值
       var md5 = crypto.createHash('md5'),
@@ -885,8 +895,8 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 **注意**：我们把用户信息存储在了 session 里，以后就可以通过 req.session.user 读取用户信息。
 
-- **req.body**： 就是 POST 请求信息解析过后的对象，例如我们要访问用户传递的 name="password" 域的值，只需访问 req.body['password'] 或 req.body.password 即可。
-- **res.redirect**： 重定向功能，实现了页面的跳转，更多关于 res.redirect 的信息请查阅：[http://expressjs.com/api.html#res.redirect](http://expressjs.com/api.html#res.redirect)
+- **req.body**： 就是 POST 请求信息解析过后的对象，例如我们要访问 POST 来的表单内的 name="password" 域的值，只需访问 req.body['password'] 或 req.body.password 即可。
+- **res.redirect**： 重定向功能，实现了页面的跳转，更多关于 res.redirect 的信息请查阅：[http://expressjs.com/api.html#res.redirect](http://expressjs.com/api.html#res.redirect) 。
 - **User**：在前面的代码中，我们直接使用了 User 对象。User 是一个描述数据的对象，即 MVC 
 架构中的模型。前面我们使用了许多视图和控制器，这是第一次接触到模型。与视图和控制器不同，模型是真正与数据打交道的工具，没有模型，网站就只是一个外壳，不能发挥真实的作用，因此它是框架中最根本的部分。
 
@@ -898,7 +908,9 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.12.jpg?raw=true)
 
-可以看到，用户信息已经成功存入数据库。接下来我们实现当注册成功返回主页时，左侧导航显示 HOME 、POST 、LOGOUT ，右侧显示 **注册成功！** 字样，同时添加 flash 的页面通知功能。
+可以看到，用户信息已经成功存入数据库。
+
+接下来我们实现当注册成功返回主页时，左侧导航显示 HOME 、POST 、LOGOUT ，右侧显示 **注册成功！** 字样，即添加 flash 的页面通知功能。
 
 修改 header.ejs，将 `<nav></nav>` 修改如下：
 
@@ -955,8 +967,9 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 ### 登录与登出响应 ###
 
-现在我们来实现登陆的功能。  
-打开 index.js 将 `app.post('/login')` 修改如下：
+现在我们来实现用户登录的功能。
+
+打开 index.js ，将 `app.post('/login')` 修改如下：
 
     app.post('/login', function (req, res) {
       //生成密码的 md5 值
@@ -1002,7 +1015,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 ### 页面权限控制 ###
 
-我们虽然已经完成了用户注册与登陆的功能，但并不能阻止比如已经登陆的用户访问 localhost:3000/reg 页面（读者可亲自尝试下）。为此，我们需要为页面设置访问权限。即注册和登陆页面应该阻止已登陆的用户访问，登出及后面我们将要实现的发表页只对已登录的用户开放。如何实现页面权限的控制呢？我们可以把用户登录状态的检查放到路由中间件中，在每个路径前增加路由中间件，即可实现页面权限控制。我们添加 `checkNotLogin` 和 `checkLogin` 函数来实现这个功能。
+我们虽然已经完成了用户注册与登陆的功能，但并不能阻止比如已经登陆的用户访问 localhost:3000/reg 页面，读者可亲自尝试下。为此，我们需要为页面设置访问权限。即注册和登陆页面应该阻止已登陆的用户访问，登出及后面我们将要实现的发表页只对已登录的用户开放。如何实现页面权限的控制呢？我们可以把用户登录状态的检查放到路由中间件中，在每个路径前增加路由中间件，即可实现页面权限控制。我们添加 `checkNotLogin` 和 `checkLogin` 函数来实现这个功能。
 
     function checkLogin(req, res, next) {
       if (!req.session.user) {
@@ -1020,9 +1033,9 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
       next();
     }
 
-**注意：**`checkNotLogin` 和 `checkLogin` 用来检测是否登陆，并通过 `next()` 转移控制权，检测到未登录则跳转到登录页，检测到已登录则跳转到前一个页面。
+`checkNotLogin` 和 `checkLogin` 用来检测是否登陆，并通过 `next()` 转移控制权，检测到未登录则跳转到登录页，检测到已登录则跳转到前一个页面。
 
-我们修改 index.js 后最终代码如下：
+最终 index.js 代码如下：
 
     var crypto = require('crypto'),
         User = require('../models/user.js');
@@ -1173,7 +1186,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 ### 文章模型 ###
 
-仿照用户模型，我们将文章模型命名为 Post 对象，它拥有与 User 相似的接口，分别是 Post.get 和 Post.prototype.save。Post.get 的功能是从数据库中获取文章，可以按指定用户获取，也可以获取全部的内容。Post.prototype.save 是 Post 对象原型的方法，用来将文章保存到数据库。  
+仿照用户模型，我们将文章模型命名为 Post 对象，它拥有与 User 相似的接口，分别是 `Post.get` 和 `Post.prototype.save` 。`Post.get` 的功能是从数据库中获取文章，可以按指定用户获取，也可以获取全部的内容。`Post.prototype.save` 是 Post 对象原型的方法，用来将文章保存到数据库。  
 在 models 文件夹下新建 post.js ，添加如下代码：
 
     var mongodb = require('./db');
@@ -1283,7 +1296,8 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
       });
     });
 
-最后，我们修改 index.ejs ，让主页右侧显示发表过的文章及其相关信息。  
+最后，我们修改 index.ejs ，让主页右侧显示发表过的文章及其相关信息。
+
 打开 index.ejs ，修改如下：
 
     <%- include header %>
@@ -1316,7 +1330,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 至此，我们的博客就建成了。
 
-运行 **mongodb.bat** 和 **启动app.bat** ，发表一篇博文如下：
+运行 **启动mongodb.bat** 和 **启动app.bat** 启动我们的博客，发表一篇博文如下：
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.16.jpg?raw=true)
 
@@ -1324,7 +1338,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 ![](https://github.com/nswbmw/N-blog/blob/master/public/images/1.17.jpg?raw=true)
 
-**Tips**：Robomongo 是一个基于 Shell 的跨平台开源 MongoDB 管理工具。嵌入了 JavaScript 引擎和 MongoDB mongo 。只要你会使用 mongo shell ，你就会使用 Robomongo。提供语法高亮、自动完成、差别视图等。
+**Tips**：Robomongo 是一个基于 Shell 的跨平台开源 MongoDB 管理工具。嵌入了 JavaScript 引擎和 MongoDB mongo 。只要你会使用 mongo shell ，你就会使用 Robomongo，它提供语法高亮、自动完成、差别视图等。
 
 以 Windows 下为例，下载安装 Robomongo 。运行我们的博客，注册一个用户并发表几篇文章，初次打开 Robomongo ，点击 **Create** 创建一个名为 blog （名字自定）的数据库链接（默认监听 localhost:27017），点击 **Connect** 就连接到数据库了。如图所示：
 
