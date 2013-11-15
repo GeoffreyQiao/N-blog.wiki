@@ -10,7 +10,7 @@ Mongoose 是 MongoDB 数据库的模型工具，为 Node.js 设计，工作于�
 
 下面我们尝试在博客应用中使用 Mongoose 。
 
-首先，在 `package.json` 中添加对 mongoose 的依赖：
+首先，在 `package.json` 中添加 mongoose 包：
 
     {
       "name": "blog",
@@ -32,7 +32,7 @@ Mongoose 是 MongoDB 数据库的模型工具，为 Node.js 设计，工作于�
 
 并 `npm install` 安装 mongoose 包。
 
-**注意**：完全使用 mongoose 的话可以删除 `"mongodb": "*"` ，但我们这里只是局部使用 mongoose ，所以暂时保留。
+**注意**：完全使用 mongoose 的话可以删除 `"mongodb": "*"` ，但我们这里只是局部试用 mongoose ，所以暂时保留。
 
 修改 user.js 如下：
 
@@ -89,6 +89,8 @@ Mongoose 是 MongoDB 数据库的模型工具，为 Node.js 设计，工作于�
 
     module.exports = User;
 
+可以看出，代码简洁了许多。
+
 **注意**：Mongoose 会自动为每一个文档添加一个 `__v` 即 versionKey （版本锁），如下所示：
 
     > db.users.find()
@@ -96,6 +98,6 @@ Mongoose 是 MongoDB 数据库的模型工具，为 Node.js 设计，工作于�
     "gxqzk@126.com", "head" : "http://www.gravatar.com/avatar/11c35a5b58d99d2c8a9501
     65b795917d?s=48", "_id" : ObjectId("527ae6e8d38086540a000001"), "__v" : 0 }
 
-关于 versionKey 的使用详见： [http://mongoosejs.com/docs/guide.html#versionKey](http://mongoosejs.com/docs/guide.html#versionKey) 。
+关于 versionKey 的信息详见： [http://mongoosejs.com/docs/guide.html#versionKey](http://mongoosejs.com/docs/guide.html#versionKey) 。
 
 读者可自行完成剩余的修改工作。
