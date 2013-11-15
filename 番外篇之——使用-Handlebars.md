@@ -48,7 +48,7 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
 
 这里我们注册模板引擎处理后缀名为 hbs 的文件，然后通过 `app.set('view engine', 'hbs');` 设置模板引擎。以上参数的意思是：
 
--  `layoutsDir: 'views'`： 设置布局模版文件的的目录为 views 文件夹
+-  `layoutsDir: 'views'`： 设置布局模版文件的目录为 views 文件夹
 -  `defaultLayout: 'layout'`： 设置默认的页面布局模版为 layout.hbs 文件，跟 Express 2.x 中的 layout.ejs 作用类似。
 -  `extname: '.hbs'`： 模版文件使用的后缀名，这个 `.hbs` 是我们自定的，我们当然可以使用 `.html` 和 `.handlebars` 等作为后缀，只需把以上的 `hbs` 全部替换即可。
 
@@ -102,6 +102,8 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
     </body>
     </html>
 
+这里我们定义了一个默认的页面布局模版（layout.hbs）。其余所有的模版都将 "继承" 该模版，即替换掉 `{{{body}}}` 部分。
+
 删除 index.ejs ，新建 index.hbs ，添加如下代码：
 
     {{#each posts}}
@@ -133,13 +135,13 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
       </p>
     {{/each}}
 
-这样就可以了，运行我们的博客试试吧。
+这样就可以了，现在运行你的博客试试吧。
 
 当我们渲染 index.hbs （`res.render('index', { ... });`）时，index.hbs 会替换 layout.hbs 中的 `{{{body}}}` 部分，然后渲染视图。需要注意的是，我们在 `{{#each}} ... {{/each}}` 中使用了 `this` ，这里的 `this` 指向当前上下文，即代表遍历的每一项。
 
 **注意**：Handlebars 中的 `{{{htmlContext}}}`，相当于 EJS 中的 `<%- htmlContext %>` ，`{{textContext}}` 相当于 `<%= textContext %>` 。
 
-最后，还需提醒的一点是：我们每次渲染一个视图文件时，都会结合 layout.hbs 然后渲染，有时候我们并不需要 layout.hbs ，比如 404 页面（404.hbs），需设置为：
+最后，还需提醒的一点是：我们每次渲染一个视图文件时，都会结合 layout.hbs 然后渲染，有时候我们并不需要 layout.hbs ，比如 404 页面，需设置为：
 
     res.render('404', {
       layout: false
