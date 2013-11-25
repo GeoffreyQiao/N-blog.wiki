@@ -1,4 +1,4 @@
-现在，我们来给博客添加支持 markdown 发表文章的功能。  
+现在我们来给博客添加支持 markdown 发表文章的功能。  
 假如你不还熟悉 markdown，请转到：[http://wowubuntu.com/markdown/](http://wowubuntu.com/markdown/)
 
 打开 package.json ，添加一行代码：
@@ -16,7 +16,7 @@
         "mongodb": "*",
         "connect-mongo": "*",
         "connect-flash": "*",
-        "markdown": "*"
+        "markdown":"*"
       }
     }
 
@@ -35,7 +35,7 @@
 
 现在我们就可以使用 markdown 发表文章了。
 
-**注意**：每当我们给博客添加新功能后，都要清空数据库，即删除 D:\mongodb\blog 文件夹里所有文件，再启动我们的博客。以后每一章都是如此，后面便不再赘述。
+**注意**：每当我们给博客添加新功能后，都要清空数据库（即删除 D:\mongodb\blog 文件夹里所有文件）再启动我们的博客。以后每一章都是如此，后面便不再赘述。
 
 运行我们的博客，如图所示：
 
