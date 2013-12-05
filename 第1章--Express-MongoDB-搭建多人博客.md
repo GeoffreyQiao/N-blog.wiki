@@ -1193,7 +1193,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
     function Post(name, title, post) {
       this.name = name;
-      this.title= title;
+      this.title = title;
       this.post = post;
     }
 
@@ -1278,7 +1278,7 @@ express 也提供了会话中间件，默认情况下是把用户信息存储在
 
 接下来我们给发表文章注册响应，打开 index.js ，在 `User = require('../models/user.js')` 后添加一行代码：
 
-    Post = require('../models/post.js');
+    ,Post = require('../models/post.js');
 
 修改 `app.post('/post')` 如下：
 
