@@ -48,7 +48,7 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
 
 这里我们注册模板引擎处理后缀名为 hbs 的文件，然后通过 `app.set('view engine', 'hbs');` 设置模板引擎。以上参数的意思是：
 
--  `layoutsDir: 'views'`： 设置布局模版文件的的目录为 views 文件夹
+-  `layoutsDir: 'views'`： 设置布局模版文件的目录为 views 文件夹
 -  `defaultLayout: 'layout'`： 设置默认的页面布局模版为 layout.hbs 文件，跟 Express 2.x 中的 layout.ejs 作用类似。
 -  `extname: '.hbs'`： 模版文件使用的后缀名，这个 `.hbs` 是我们自定的，我们当然可以使用 `.html` 和 `.handlebars` 等作为后缀，只需把以上的 `hbs` 全部替换即可。
 
@@ -102,6 +102,8 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
     </body>
     </html>
 
+这里我们定义了一个默认的页面布局模版（layout.hbs）。其余所有的模版都将 "继承" 该模版，即替换掉 `{{{body}}}` 部分。
+
 删除 index.ejs ，新建 index.hbs ，添加如下代码：
 
     {{#each posts}}
@@ -112,8 +114,8 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
         日期：{{time.minute}} | 
         标签：
         {{#each tags}}
-          {{#if this.tag}}
-            <a class="tag" href="/tags/{{this.tag}}">{{this.tag}}</a>
+          {{#if this}}
+            <a class="tag" href="/tags/{{this}}">{{this}}</a>
           {{/if}}
         {{/each}}
         {{#if reprint_info.reprint_from}}
@@ -133,13 +135,69 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
       </p>
     {{/each}}
 
-这样就可以了，运行我们的博客试试吧。
+这样就可以了，现在运行你的博客试试吧。
 
 当我们渲染 index.hbs （`res.render('index', { ... });`）时，index.hbs 会替换 layout.hbs 中的 `{{{body}}}` 部分，然后渲染视图。需要注意的是，我们在 `{{#each}} ... {{/each}}` 中使用了 `this` ，这里的 `this` 指向当前上下文，即代表遍历的每一项。
 
 **注意**：Handlebars 中的 `{{{htmlContext}}}`，相当于 EJS 中的 `<%- htmlContext %>` ，`{{textContext}}` 相当于 `<%= textContext %>` 。
 
-最后，还需提醒的一点是：我们每次渲染一个视图文件时，都会结合 layout.hbs 然后渲染，有时候我们并不需要 layout.hbs ，比如 404 页面（404.hbs），需设置为：
+在 ejs 中，我们可以随意使用 JavaScript 表达式，如 `<% if (1 + 1 === 2) { %> ... <% } %>` ，但在 Handlebars 中我们却不能这样写 `{{#if (1 + 1 === 2)}} ... {{/if}}` ，那么该如何修改 archive.ejs 呢？archive.ejs 代码如下：
+
+    <%- include header %>
+    <ul class="archive">
+    <% var lastYear = 0 %>
+    <% posts.forEach(function (post, index) { %>
+      <% if (lastYear != post.time.year) { %>
+        <li><h3><%= post.time.year %></h3></li>
+      <% lastYear = post.time.year } %>
+        <li><time><%= post.time.day %></time></li>
+        <li><a href="/u/<%= post.name %>/<%= post.time.day %>/<%= post.title %>"><%= post.title %></a></li>
+    <% }) %>
+    </ul>
+    <%- include footer %>
+
+我们通过定义了一个 lastYear 变量实现了判断并只显示一次年份的功能。在 Handlebars 中，我们可以通过 registerHelper 实现以上功能，关于 registerHelper 的使用详见 [http://handlebarsjs.com/block_helpers.html](http://handlebarsjs.com/block_helpers.html)。在 express3-handlebars 中使用 registerHelper 也很简单，具体如下。
+
+打开 index.js ，将 `app.get('/archive')` 修改如下：
+
+    app.get('/archive', function (req, res) {
+      Post.getArchive(function (err, posts) {
+        if (err) {
+          req.flash('error', err); 
+          return res.redirect('/');
+        }
+        res.render('archive', {
+          title: '存档',
+          posts: posts,
+          user: req.session.user,
+          success: req.flash('success').toString(),
+          error: req.flash('error').toString(),
+          helpers: {
+            showYear: function(index, options) {
+              if ((index == 0) || (posts[index].time.year != posts[index - 1].time.year)) {
+                return options.fn(this);
+              }
+            }
+          }
+        });
+      });
+    });
+
+删除 archive.ejs ，新建 archive.hbs ，添加如下代码：
+
+    <ul class="archive">
+    {{#each posts}}
+      {{#showYear @index}}
+        <li><h3>{{this.time.year}}</h3></li>
+      {{/showYear}}
+      <li><time>{{this.time.day}}</time></li>
+      <li><a href="/u/{{this.post.name}}/{{this.time.day}}/{{this.title}}">{{this.title}}</a></li>
+    {{/each}}
+    </ul>
+
+假如你了解如何使用 Handlebars 中的 registerHelper ，那么上面的代码就很容易理解了。其中，`{{#each}} ... {{/each}}` 内的 @index 表示当前遍历的索引。
+
+最后，还需提醒的一点是：我们每次渲染一个视图文件时，都会结合 layout.hbs 然后渲染，有时候我们并不需要 layout.hbs ，比如 404 页面，需设置为：
 
     res.render('404', {
       layout: false
@@ -147,6 +205,6 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
 
 通过设置 `layout: false` 就取消了自动加载 layout.hbs 页面布局模版。
 
-至此，我们通过采用 layout 的方式实现了视图文件的加载及渲染，express3-handlebars 还提供了另一种类似于 EJS 中 include 的加载方式——使用 partial ，即使用 `{{> someTemplate}}` 即可加载 someTemplate.hbs 文件，详细使用见 [https://github.com/ericf/express3-handlebars](https://github.com/ericf/express3-handlebars)。
+至此，我们通过采用 layout 的方式实现了视图文件的加载及渲染，express3-handlebars 还提供了另一种类似于 EJS 中 include 的加载方式——使用 partial ，前面的修改中我们并没有添加分页模版（paging.hbs），要想引入分页模版使用 `{{> paging}}` 即可。详细使用见 [https://github.com/ericf/express3-handlebars](https://github.com/ericf/express3-handlebars)。
 
 读者可自行完成剩余的修改工作。
