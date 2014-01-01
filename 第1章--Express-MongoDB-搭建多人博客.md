@@ -353,7 +353,7 @@ ejs 是模板引擎的一种，也是我们这个教程中使用的模板引擎�
       </body>
     </html>
 
-**注意**：我们通过 `app.use(express.static(path.join(__dirname, 'public')))` 设置了静态文静目录为 public 文件夹，所以上面代码中的 `href='/stylesheets/style.css'` 就相当于 `href='public/stylesheets/style.css'` 。 
+**注意**：我们通过 `app.use(express.static(path.join(__dirname, 'public')))` 设置了静态文件目录为 public 文件夹，所以上面代码中的 `href='/stylesheets/style.css'` 就相当于 `href='public/stylesheets/style.css'` 。 
 
 ejs 的标签系统非常简单，它只有以下三种标签： 
 
