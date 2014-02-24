@@ -58,10 +58,9 @@
     var passport = require('passport')
         , GithubStrategy = require('passport-github').Strategy;
 
-在 `app.use(app.router);` 上添加如下代码：
+在 `app.use(app.router);` 上添加一行代码：
 
-    app.use(passport.initialize());
-    app.use(passport.session());
+    app.use(passport.initialize());//初始化 Passport
 
 在 `if ('development' == app.get('env'))` 上添加如下代码：
 
@@ -69,21 +68,13 @@
       clientID: "xxx",
       clientSecret: "xxx",
       callbackURL: "xxx"
-    },function(accessToken, refreshToken, profile, done) {
+    }, function(accessToken, refreshToken, profile, done) {
       done(null, profile);
     }));
-    
-    passport.serializeUser(function (user, done) {
-      done(null, {name: user.username, head: "https://gravatar.com/avatar/" + user._json.gravatar_id + "?s=48"});
-    });
-    
-    passport.deserializeUser(function (user, done) {
-      done(null, user);
-    });
 
 **注意**：将 clientID、clientSecret 和 callbackURL 分别替换为刚才创建 GitHub 应用得到的信息。
 
-以上代码的意思是：我们定义了一个 Passport 策略，并尝试从 GitHub 获得授权，从 GitHub 登陆成功后以 JSON 形式返回用户的一些相关信息，我们只筛选并序列化出有用的信息（用户名和头像链接），并将这些信息存储在 `req.user` 中。
+以上代码的意思是：我们定义了一个 Passport 策略，并尝试从 GitHub 获得授权，从 GitHub 登陆并授权成功后以跳转到 **callbackURL** 并以 JSON 形式返回用户的一些相关信息，并将这些信息存储在 `req.user` 中。
 
 打开 index.js ，在上方添加一行代码：
 
@@ -91,62 +82,26 @@
 
 并在 `app.get('/login')` 后添加如下代码：
 
-    app.get("/login/github", passport.authenticate("github"));
+    app.get("/login/github", passport.authenticate("github", {session: false}));
     app.get("/login/github/callback", passport.authenticate("github", {
-      successRedirect: '/',
+      session: false,
       failureRedirect: '/login',
       successFlash: '登陆成功！'
-    }));
+    }), function (req, res) {
+      req.session.user = {name: req.user.username, head: "https://gravatar.com/avatar/" + req.user._json.gravatar_id + "?s=48"};
+      res.redirect('/');
+    });
 
-前面提到过 Passport 默认会将取得的用户信息存储在 `req.user` 中而不是 `req.session.user`，为了使本地登陆和 GitHub 登录并存，我们将 index.js 中所有：
+这里我们可以直接使用 Express 的 session 功能，所以禁掉 Passport 的 session 功能，前面提到过 Passport 默认会将取得的用户信息存储在 `req.user` 中而不是 `req.session.user`，为了保持兼容，所以我们提取并序列化有用的数据保存到 `req.session.user` 中。
 
-    user: req.session.user
-
-修改为：
-
-    user: req.session.user||req.user
-
-并将所有：
-
-    var currentUser = req.session.user
-
-修改为：
-
-    var currentUser = req.session.user||req.user
-
-为了确保能正常退出登录，我们将 `app.get('/logout')` 内的：
-
-    req.session.user = null;
-
-修改为：
-
-    req.logout();
-    req.session.user = null;
-
-为了确保正常的页面权限的控制，我们将 `checkLogin` 和 `checkNotLogin` 修改为：
-
-      function checkLogin(req, res, next) {
-        if (!req.session.user && !req.isAuthenticated()) {
-          req.flash('error', '未登录!'); 
-          res.redirect('/login');
-        }
-        next();
-      }
-
-      function checkNotLogin(req, res, next) {
-        if (req.session.user || req.isAuthenticated()) {
-          req.flash('error', '已登录!'); 
-          res.redirect('back');
-        }
-        next();
-      }
-    };
-
-至此，我们的博客同时支持使用本地登陆和 GitHub 登录了，假如我们只使用 GitHub 账户登陆的话，也只需修改一点地方，读者自行尝试即可。目前还存在两个问题：
+至此，我们的博客也支持 GitHub 登录了，是不是很简单？目前还存在三个问题：
 
 1. GitHub 用户名和本地数据库用户名重名的问题。
 2. 不能访问使用 GitHub 账户登录的用户的用户页。
+3. 无法从 GitHub 获得用户的邮箱。
 
 第一个问题的简单粗暴的解决方法是当用户以 GitHub 账户登录时，把获取的用户名到本地数据库查一下，若存在则禁止登录，若不存在则允许登陆。
 
 第二个问题修改一下代码即可解决，删除 index.js 中 `app.get('/u/:name')` 内的那层判断数据库中是否存在该用户名的函数即可。
+
+第三个问题暂时无法解决，因为 GitHub 返回的信息中并不包含有效的用户邮箱。
