@@ -18,7 +18,7 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
         "start": "node app.js"
       },
       "dependencies": {
-        "express": "*",
+        "express": "^3.4.4",
         "mongodb": "*",
         "connect-mongo": "*",
         "connect-flash": "*",
