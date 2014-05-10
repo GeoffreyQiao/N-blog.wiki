@@ -20,7 +20,7 @@ Mongoose 是 MongoDB 数据库的模型工具，为 Node.js 设计，工作于�
         "start": "node app.js"
       },
       "dependencies": {
-        "express": "*",
+        "express": "^3.4.4",
         "ejs": "*",
         "mongodb": "*",
         "connect-mongo": "*",
