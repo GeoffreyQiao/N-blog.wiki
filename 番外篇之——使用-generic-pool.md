@@ -89,7 +89,7 @@
 
 这里我们使用 `pool.acquire` 去连接池中获取一条可用连接，使用完毕后通过 `pool.release` 释放该连接，而不是 close 掉。
 
-**注意：**mongoose 模块默认会创建一个有 5 个数据库连接的连接池。假如你使用 mongoose 模块的话，你可以通过以下方式修改连接池中的连接数：
+**注意：** mongoose 模块默认会创建一个有 5 个数据库连接的连接池。假如你使用 mongoose 模块的话，你可以通过以下方式修改连接池中的连接数：
 
     mongoose.createConnection(uri, { server: { poolSize: 4 }});
     // or
