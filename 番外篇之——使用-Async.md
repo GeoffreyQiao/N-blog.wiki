@@ -146,7 +146,7 @@ Async 包括三部分：
         }
       ], function (err, user) {
         mongodb.close();
-        err ? callback(err) : callback(null, user[0]);
+        callback(err, user[0]);
       });
     };
 
@@ -171,7 +171,7 @@ Async 包括三部分：
         }
       ], function (err, user) {
         mongodb.close();
-        err ? callback(err) : callback(null, user);
+        callback(err, user);
       });
     };
 
