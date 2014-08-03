@@ -57,7 +57,6 @@
       create   : function(callback) {
         var mongodb = Db();
         mongodb.open(function (err, db) {
-          if (err) return callback(err);
           callback(err, db);
         })
       },
