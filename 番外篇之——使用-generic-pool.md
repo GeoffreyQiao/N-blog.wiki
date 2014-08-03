@@ -2,8 +2,6 @@
 
 什么是连接池（connection pool）呢？维基百科中是这样定义的：
 
-
-
 > connection pool is a cache of database connections maintained so that the connections can be reused when future requests to the database are required.
 
 说白了就是，我们一开始就创建一沓数据库连接，并保持长连不断开。当我们需要访问数据库的时候，就去那一沓连接（俗称连接池）中拿来一个用，用完（对数据库增删改查完）后再把这条连接释放到连接池中（依然不断开）。这样我们只在一开始创建一沓数据库连接时会有一些开销，而这种开销总比频繁的创建和销毁连接小得多。
@@ -58,7 +56,10 @@
       name     : 'mongoPool',
       create   : function(callback) {
         var mongodb = Db();
-        callback(null, mongodb);
+        mongodb.open(function (err, db) {
+          if (err) return callback(err);
+          callback(err, db);
+        })
       },
       destroy  : function(mongodb) {
         mongodb.close();
@@ -81,10 +82,8 @@
 修改为：
 
     pool.acquire(function (err, mongodb) {
-      mongodb.open(function (err, db) {
-        ...
-        pool.release(mongodb);
-      });
+      ...
+      pool.release(mongodb);
     });
 
 这里我们使用 `pool.acquire` 去连接池中获取一条可用连接，使用完毕后通过 `pool.release` 释放该连接，而不是 close 掉。
