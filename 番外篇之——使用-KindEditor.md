@@ -50,13 +50,14 @@ KindEditor 是一套开源的在线 HTML 编辑器，主要用于让用户在网
 
 以上是简单的（simple）编辑器样式，我们也可以使用 KindEditor 默认的（default）编辑器样式，将以上 `KindEditor.ready` 替换为以下代码即可：
 
+    var editor;
     KindEditor.ready(function(K) {
-      window.editor = K.create('#kindeditor');
+      editor = K.create('#kindeditor');
     });
 
 最后，删除有关转换 Markdown 的代码。打开 post.js ，删除：
 
-    markdown = require('markdown').markdown
+    markdown = require('markdown').maparkdown
 
 删除 `Post.getTen` 内的：
 
