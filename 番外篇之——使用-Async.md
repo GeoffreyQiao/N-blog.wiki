@@ -39,23 +39,7 @@ Async 包括三部分：
 
 首先，在 `package.json` 中添加对 Async 的依赖：
 
-    {
-      "name": "blog",
-      "version": "0.0.1",
-      "private": true,
-      "scripts": {
-        "start": "node app.js"
-      },
-      "dependencies": {
-        "express": "^3.4.4",
-        "ejs": "*",
-        "mongodb": "*",
-        "connect-mongo": "*",
-        "connect-flash": "*",
-        "markdown": "*",
-        "async": "*"
-      }
-    }
+    "async": "*"
 
 并 `npm install` 安装 Async 包。
 
