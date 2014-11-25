@@ -22,24 +22,8 @@
 
 打开 package.json ，添加 passport 和 passport-github 模块：
 
-    {
-      "name": "blog",
-      "version": "0.0.1",
-      "private": true,
-      "scripts": {
-        "start": "node app.js"
-      },
-      "dependencies": {
-        "express": "^3.4.4",
-        "ejs": "*",
-        "mongodb": "*",
-        "connect-mongo": "*",
-        "connect-flash": "*",
-        "markdown": "*",
-        "passport": "*",
-        "passport-github": "*"
-      }
-    }
+    "passport": "*",
+    "passport-github": "*"
 
 并 npm install 安装这两个模块。
 
