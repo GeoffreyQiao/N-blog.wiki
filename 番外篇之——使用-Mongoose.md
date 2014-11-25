@@ -12,27 +12,11 @@ Mongoose 是 MongoDB 数据库的模型工具，为 Node.js 设计，工作于�
 
 首先，在 `package.json` 中添加对 mongoose 的依赖：
 
-    {
-      "name": "blog",
-      "version": "0.0.1",
-      "private": true,
-      "scripts": {
-        "start": "node app.js"
-      },
-      "dependencies": {
-        "express": "^3.4.4",
-        "ejs": "*",
-        "mongodb": "*",
-        "connect-mongo": "*",
-        "connect-flash": "*",
-        "markdown": "*",
-        "mongoose": "*"
-      }
-    }
+    "mongoose": "*"
 
 并 `npm install` 安装 mongoose 包。
 
-**注意**：完全使用 mongoose 的话可以删除 `"mongodb": "*"` ，但我们这里只是局部使用 mongoose ，所以暂时保留。
+**注意**：完全使用 mongoose 的话可以删除 mongodb 模块，但我们这里只是局部使用 mongoose ，所以暂时保留。
 
 修改 user.js 如下：
 
