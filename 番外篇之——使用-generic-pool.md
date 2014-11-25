@@ -10,34 +10,18 @@
 
 首先，在 package.json 中添加对 generic-pool 的依赖：
 
-    {
-      "name": "blog",
-      "version": "0.0.1",
-      "private": true,
-      "scripts": {
-        "start": "node app.js"
-      },
-      "dependencies": {
-        "express": "^3.4.4",
-        "ejs": "*",
-        "mongodb": "*",
-        "connect-mongo": "*",
-        "connect-flash": "*",
-        "markdown": "*",
-        "generic-pool": "*"
-      }
-    }
+    "generic-pool": "*"
 
 并 npm install 安装 generic-pool 模块。
 
 打开 db.js ，将：
 
-    module.exports = new Db(settings.db, new Server(settings.host, Connection.DEFAULT_PORT), {safe: true});
+    module.exports = new Db(settings.db, new Server(settings.host, settings.port), {safe: true});
 
 修改为：
 
     module.exports = function() {
-      return new Db(settings.db, new Server(settings.host, Connection.DEFAULT_PORT), {safe: true});
+      return new Db(settings.db, new Server(settings.host, settings.port), {safe: true, poolSize: 1});
     }
 
 这里我们导出一个函数，每次调用该函数则创建一个数据库连接。
@@ -86,11 +70,5 @@
     });
 
 这里我们使用 `pool.acquire` 去连接池中获取一条可用连接，使用完毕后通过 `pool.release` 释放该连接，而不是 close 掉。
-
-**注意：** mongoose 模块默认会创建一个有 5 个数据库连接的连接池。假如你使用 mongoose 模块的话，你可以通过以下方式修改连接池中的连接数：
-
-    mongoose.createConnection(uri, { server: { poolSize: 4 }});
-    // or
-    mongoose.connect(uri, { server: { poolSize: 4 }});
 
 读者可自行完成剩余的修改工作。
