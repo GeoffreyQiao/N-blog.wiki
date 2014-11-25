@@ -4,34 +4,19 @@ Handlebars 是 JavaScript 一个语义模板库，通过对 view 和 data 的分
 
 Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 的语法，官网（ [http://handlebarsjs.com/](http://handlebarsjs.com/) ）的文档非常全面。
 
-我们使用 express3-handlebars 这个第三方包添加对 Handlebars 的支持。
+我们使用 express-handlebars 这个第三方包添加对 Handlebars 的支持。
 
-**注意**：也许你会非常自觉的认为应该使用 `npm install handlebars` 安装 Handlebars 然后开始大刀阔斧地修改代码。但在这里我们不使用官方提供的 Handlebars 包，Express 默认支持的模板引擎中不包含 Handlebars ，虽然我们可以通过 consolidate.js + handlebars 实现，但仍然有一个缺点是不支持从一个模版文件加载另一个模版文件，而在 EJS 中可以使用 `<%- include someTemplate %>` 轻松实现。express3-handlebars 包弥补了该缺点，所以我们使用 express3-handlebars 来完成代码的修改。
+**注意**：也许你会非常自觉的认为应该使用 `npm install handlebars` 安装 Handlebars 然后开始大刀阔斧地修改代码。但在这里我们不使用官方提供的 Handlebars 包，Express 默认支持的模板引擎中不包含 Handlebars ，虽然我们可以通过 consolidate.js + handlebars 实现，但仍然有一个缺点是不支持从一个模版文件加载另一个模版文件，而在 EJS 中可以使用 `<%- include someTemplate %>` 轻松实现。express-handlebars 包弥补了该缺点，所以我们使用 express-handlebars 来完成代码的修改。
 
-首先，打开 package.json ，删除 ejs 并添加对 express3-handlebars 的依赖：
+首先，打开 package.json ，删除 ejs 并添加对 express-handlebars 的依赖：
 
-    {
-      "name": "blog",
-      "version": "0.0.1",
-      "private": true,
-      "scripts": {
-        "start": "node app.js"
-      },
-      "dependencies": {
-        "express": "^3.4.4",
-        "mongodb": "*",
-        "connect-mongo": "*",
-        "connect-flash": "*",
-        "markdown": "*",
-        "express3-handlebars": "*"
-      }
-    }
+    "express-handlebars": "*"
 
-并 `npm install` 安装 express3-handlebars 包。
+并 `npm install` 安装 express-handlebars 包。
 
 打开 app.js ，添加一行：
 
-    var exphbs  = require('express3-handlebars');
+    var exphbs  = require('express-handlebars');
 
 然后将：
 
@@ -52,7 +37,7 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
 -  `defaultLayout: 'layout'`： 设置默认的页面布局模版为 layout.hbs 文件，跟 Express 2.x 中的 layout.ejs 作用类似。
 -  `extname: '.hbs'`： 模版文件使用的后缀名，这个 `.hbs` 是我们自定的，我们当然可以使用 `.html` 和 `.handlebars` 等作为后缀，只需把以上的 `hbs` 全部替换即可。
 
-我们还可以设置其他几个参数，详见 [https://github.com/ericf/express3-handlebars](https://github.com/ericf/express3-handlebars)。
+我们还可以设置其他几个参数，详见 [https://github.com/ericf/express-handlebars](https://github.com/ericf/express-handlebars)。
 
 我们以修改主页为例，学习如何使用 Handlebars 。为了测试修改后能否正常显示文章及其相关信息，在开始之前，我们先注册几个用户并发表几篇文章，然后进行一些互相转载、访问和留言等工作，而不是清空数据库。
 
@@ -156,7 +141,7 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
     </ul>
     <%- include footer %>
 
-我们通过定义了一个 lastYear 变量实现了判断并只显示一次年份的功能。在 Handlebars 中，我们可以通过 registerHelper 实现以上功能，关于 registerHelper 的使用详见 [http://handlebarsjs.com/block_helpers.html](http://handlebarsjs.com/block_helpers.html)。在 express3-handlebars 中使用 registerHelper 也很简单，具体如下。
+我们通过定义了一个 lastYear 变量实现了判断并只显示一次年份的功能。在 Handlebars 中，我们可以通过 registerHelper 实现以上功能，关于 registerHelper 的使用详见 [http://handlebarsjs.com/block_helpers.html](http://handlebarsjs.com/block_helpers.html)。在 express-handlebars 中使用 registerHelper 也很简单，具体如下。
 
 打开 index.js ，将 `app.get('/archive')` 修改如下：
 
@@ -205,6 +190,6 @@ Handlebars 的语法也非常简单易学。这里我们不会讲解 Handlebars 
 
 通过设置 `layout: false` 就取消了自动加载 layout.hbs 页面布局模版。
 
-至此，我们通过采用 layout 的方式实现了视图文件的加载及渲染，express3-handlebars 还提供了另一种类似于 EJS 中 include 的加载方式——使用 partial ，前面的修改中我们并没有添加分页模版（paging.hbs），要想引入分页模版使用 `{{> paging}}` 即可。详细使用见 [https://github.com/ericf/express3-handlebars](https://github.com/ericf/express3-handlebars)。
+至此，我们通过采用 layout 的方式实现了视图文件的加载及渲染，express-handlebars 还提供了另一种类似于 EJS 中 include 的加载方式——使用 partial ，前面的修改中我们并没有添加分页模版（paging.hbs），要想引入分页模版使用 `{{> paging}}` 即可。详细使用见 [https://github.com/ericf/express-handlebars](https://github.com/ericf/express-handlebars)。
 
 读者可自行完成剩余的修改工作。
