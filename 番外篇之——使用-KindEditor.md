@@ -48,7 +48,7 @@ KindEditor 是一套开源的在线 HTML 编辑器，主要用于让用户在网
 
 **注意**：这里我们通过 create 创建了一个编辑器，第一个参数为 CSS 选择器，设置为 textarea ，则发表、编辑及留言的 textarea 都会变为编辑器。假如我们只想让发表和编辑时使用编辑器，留言时不使用编辑器，则只需将 `textarea` 修改为 `textarea[name="post"]` 即可。第二个参数可以设置编辑器的编辑选项，这里我们通过自定义 items 配置编辑器的工具栏，其中可用 "/" 表示换行，"|" 表示分隔符。，并设置 `allowImageUpload : false` 取消编辑器的图片上传按钮。详细的编辑器配置请查阅 [http://www.kindsoft.net/docs/option.html](http://www.kindsoft.net/docs/option.html)。
 
-以上是简单的（simple）编辑器样式，我们也可以使用 KindEditor 默认的（default）编辑器样式，将以上 `KindEditor.ready` 替换为以下代码即可：
+以上是简单的（simple）编辑器样式，我们也可以使用 KindEditor 默认的（default）编辑器样式，将以上 `KindEditor.ready` 替换为以下代码即可(这里我们不做修改)：
 
     var editor;
     KindEditor.ready(function(K) {
