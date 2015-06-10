@@ -3,7 +3,7 @@
 
 打开 package.json ，添加一行代码：
 
-    "markdown": “0.5.0"
+    "markdown": "0.5.0"
 
 使用 `npm install` 安装 markdown 模块。
 
