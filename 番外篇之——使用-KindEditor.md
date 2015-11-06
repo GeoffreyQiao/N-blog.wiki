@@ -57,7 +57,7 @@ KindEditor 是一套开源的在线 HTML 编辑器，主要用于让用户在网
 
 最后，删除有关转换 Markdown 的代码。打开 post.js ，删除：
 
-    markdown = require('markdown').maparkdown
+    markdown = require('markdown').markdown
 
 删除 `Post.getTen` 内的：
 
